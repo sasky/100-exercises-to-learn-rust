@@ -1,5 +1,15 @@
+use std::ops::Add;
+
 // TODO: implement the necessary traits to make the test compile and pass.
 //  You *can't* modify the test.
+impl Add for WrappingU32 {
+    type Output = WrappingU32;
+    fn add(self, rhs: Self) -> Self::Output {
+        let value = self.value.wrapping_add(rhs.value);
+        WrappingU32::new(value)
+    }
+}
+#[derive(Debug, Clone, Copy, PartialEq)]
 
 pub struct WrappingU32 {
     value: u32,

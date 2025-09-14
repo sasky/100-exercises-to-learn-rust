@@ -1,7 +1,44 @@
+use std::result;
+
 // TODO: Define a new trait, `Power`, that has a method `power` that raises `self`
 //  to the power of `n`.
 //  The trait definition and its implementations should be enough to get
 //  the tests to compile and pass.
+pub trait Power<N> {
+    type Target;
+    fn power(&self, pow: N) -> Self::Target;
+}
+impl Power<u32> for u32 {
+    type Target = u32;
+    fn power(&self, pow: u32) -> Self::Target {
+        let mut result: u32 = 1;
+        for _ in 0..pow {
+            result *= self
+        }
+        result
+    }
+}
+impl Power<&u32> for u32 {
+    type Target = u32;
+    fn power(&self, pow: &u32) -> Self::Target {
+        let mut result: u32 = 1;
+        for _ in 0..*pow {
+            result *= self
+        }
+        result
+    }
+}
+
+impl Power<u16> for u32 {
+    type Target = u32;
+    fn power(&self, pow: u16) -> Self::Target {
+        let mut result: u32 = 1;
+        for _ in 0..pow {
+            result *= self
+        }
+        result
+    }
+}
 //
 // Recommendation: you may be tempted to write a generic implementation to handle
 // all cases at once. However, this is fairly complicated and requires the use of
